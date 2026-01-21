@@ -6,30 +6,33 @@ export class AuthService {
   account;
 
   constructor() {
-    this.client
-      .setEndpoint(config.appwriteUrl)
-      .setProject(config.projectId);
+    this.client.setEndpoint(config.appwriteUrl).setProject(config.projectId);
 
-    this.account = new Account(this.client)
+    this.account = new Account(this.client);
   }
 
   async createAccount({ email, password, name }) {
     try {
-      const userAccount = await this.account.create(ID.unique(), email, password, name);
+      const userAccount = await this.account.create(
+        ID.unique(),
+        email,
+        password,
+        name,
+      );
       if (userAccount) {
-        this.login({ email, password })
+        this.login({ email, password });
       } else {
         return userAccount;
       }
     } catch (error) {
-      console.error(error)
+      console.error(error);
       return false;
     }
   }
 
   async login({ email, password }) {
     try {
-      return await this.account.createEmailPasswordSession(email, password)
+      return await this.account.createEmailPasswordSession(email, password);
     } catch (error) {
       console.error(error);
       return false;
@@ -47,9 +50,9 @@ export class AuthService {
 
   async logout() {
     try {
-      return await this.account.deleteSessions()
+      return await this.account.deleteSessions();
     } catch (error) {
-      console.error(error)
+      console.error(error);
       return false;
     }
   }

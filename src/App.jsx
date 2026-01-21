@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import authService from "./services/auth.service";
 import { login, logout } from "./store/authSlice";
-import { Footer, Header } from "./components/"
+import { Footer, Header } from "./components/";
+import { Outlet } from "react-router-dom";
 
 function App() {
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
 
   useEffect(() => {
-    authService.getCurrentUser()
-      .then(data => {
+    authService
+      .getCurrentUser()
+      .then((data) => {
         if (data) {
           dispatch(login(data));
         } else {
@@ -18,17 +20,17 @@ function App() {
         }
       })
       .finally(() => {
-        setLoading(false)
-      })
-  })
+        setLoading(false);
+      });
+  });
 
   return !loading ? (
     <div>
       <Header />
-      Welcome
+      <Outlet />
       <Footer />
     </div>
-  ) : (null)
+  ) : null;
 }
 
-export default App
+export default App;
